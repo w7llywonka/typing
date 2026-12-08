@@ -8,11 +8,19 @@ Download `human-writing.zip`. In ChatGPT, open **Plugins → Skills → Add** an
 
 Connect your browser extension and select the skill with your browser mention, such as `@Chrome`. Tell it which field to edit and give any pacing preferences, such as 70 WPM, a 1% typo rate, and a 5% deletion rate.
 
+## Google Docs Chrome extension
+
+1. Download `human-writing-docs-extension.zip` and extract it. In desktop Chrome, open `chrome://extensions`, turn on **Developer mode**, and choose **Load unpacked**. Select the `docs-extension` folder that contains `manifest.json`.
+2. Open a Google Doc you can edit and open **Human Writing for Google Docs** from Chrome’s Extensions menu. Paste your text into the side panel and set the pace.
+3. Click **Start**. During the countdown, place your cursor in the document body or select the text you want to replace. Chrome shows a debugger notice while the extension sends the keys. **Stop** ends the run and keeps the text already entered.
+
+Manual typing works locally. For AI editing, run the optional local helper below. With the Docs side panel open, copy a passage from the document, turn on **AI edit**, and paste the passage in the panel. Use **Find edit** to review a suggestion, then click **Type edit** and reselect the original passage during the countdown. The extension asks for clipboard access to verify the selected text before replacing it.
+
 ## Bookmarklet
 
 Download `human-writing-bookmarklet.txt` and paste its full line into a new bookmark’s URL field. On a webpage, click inside a standard text input or textarea, then open the bookmark. Paste the text into the panel and choose the pace, correction rates, and thinking pauses. Click **Start** to type. Press **Esc** to pause.
 
-Google Docs uses a canvas for the document body. To use the bookmarklet for a Docs draft, work in a standard webpage text box and paste the finished text into your document.
+Use the Google Docs Chrome extension above to type directly into the document body.
 
 ### Optional AI edit mode
 

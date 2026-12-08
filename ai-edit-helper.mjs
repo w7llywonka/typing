@@ -202,7 +202,7 @@ button:disabled { cursor: default; }
 <body>
 <main>
 <h1>AI edit</h1>
-<p id="status" role="status" aria-live="polite">Waiting for the bookmarklet…</p>
+<p id="status" role="status" aria-live="polite">Waiting for Human Writing…</p>
 <section id="review" hidden>
 <p id="origin"></p>
 <label for="draft">Draft shared for this edit</label>
@@ -249,7 +249,7 @@ function ready() {
   if (!liveOpener()) {
     clearInterval(readyTimer);
     clearTimeout(readyTimeout);
-    statusMessage("Open this window from the bookmarklet on an HTTP or HTTPS page.");
+    statusMessage("Open this window from the Human Writing extension or bookmarklet.");
     return;
   }
   try {
@@ -263,7 +263,8 @@ window.addEventListener("message", (event) => {
   const data = event.data;
   if (
     sourceOrigin || !event.isTrusted || !liveOpener() || event.source !== openerWindow ||
-    !/^https?:\\/\\//.test(event.origin) || event.origin === location.origin ||
+    (!/^https?:\\/\\//.test(event.origin) && !/^chrome-extension:\\/\\/[a-p]{32}$/.test(event.origin)) ||
+    event.origin === location.origin ||
     data?.kind !== "human-writing/request" || data.requestId !== requestId
   ) return;
 
@@ -290,17 +291,17 @@ if (requestId && liveOpener()) {
   readyTimer = setInterval(ready, 600);
   readyTimeout = setTimeout(() => {
     clearInterval(readyTimer);
-    statusMessage("The editor did not connect. Reopen the helper from the bookmarklet.");
+    statusMessage("The editor did not connect. Reopen the helper from Human Writing.");
   }, 15_000);
   ready();
 } else {
-  statusMessage("Open this window from the bookmarklet on an HTTP or HTTPS page.");
+  statusMessage("Open this window from the Human Writing extension or bookmarklet.");
 }
 
 generate.addEventListener("click", async (event) => {
   if (!event.isTrusted || (navigator.userActivation && !navigator.userActivation.isActive) || !sourceDraft) return;
   if (!liveOpener()) {
-    statusMessage("The editor connection has closed. Reopen the helper from the bookmarklet.");
+    statusMessage("The editor connection has closed. Reopen the helper from Human Writing.");
     return;
   }
 
