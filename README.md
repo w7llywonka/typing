@@ -12,6 +12,8 @@ Connect your browser extension and select the skill with your browser mention, s
 
 Download `human-writing-bookmarklet.txt` and paste its full line into a new bookmark’s URL field. On a webpage, click inside a standard text input or textarea, then open the bookmark. Paste the text into the panel and choose the pace, correction rates, and thinking pauses. Click **Start** to type. Press **Esc** to pause.
 
+Google Docs uses a canvas for the document body. To use the bookmarklet for a Docs draft, work in a standard webpage text box and paste the finished text into your document.
+
 ### Optional AI edit mode
 
 AI edit is off when you open the bookmarklet. To use it, download `ai-edit-helper.mjs` to your computer and install Node.js 20.6 or later. Create a local `.env` file in the same folder with your OpenAI API key.
